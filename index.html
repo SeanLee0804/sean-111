@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AMIDONE Mock</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --panel:#0f1216;
+  --panel-2:#0b0e12;
+  --text:#cfd6e4;
+  --text-dim:#8690a3;
+  --heading:#ff6a2a;          /* 橘色重點 */
+  --accent:#ff6a2a;
+  --accent-2:#ff8c2a;
+  --switch-off:#2a2f38;
+  --switch-on:#ff6a2a;
+  --card:#12161c;
+  --card-2:#0f141a;
+  --border:#1f2530;
+  --glow:#ff6a2a44;
+  --success:#24d68a;
+  --danger:#ff5252;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:
+  radial-gradient(1200px 600px at 20% 10%, #1b231d 0%, #0b0f0c 60%, #050606 100%),
+  url('https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=2000&auto=format&fit=crop');
+  background-size:cover; background-position:center;
+  font-family:Inter,system-ui,Segoe UI,Arial; color:var(--text);
+}
+.overlay{position:fixed;inset:0;background:#00000070;backdrop-filter:blur(6px)}
+.container{
+  width:min(1100px,90vw); margin:48px auto; position:relative;
+  border-radius:18px; background:linear-gradient(180deg,#12161c 0%,#0d1117 100%);
+  box-shadow:0 30px 60px #00000080, inset 0 1px 0 #ffffff10;
+}
+.header{
+  display:flex; gap:24px; align-items:flex-end; padding:18px 24px 10px; border-bottom:1px solid var(--border)
+}
+.logo{color:#ff8a50; font-weight:800; letter-spacing:1px; font-size:28px}
+.tabs{display:flex; gap:22px; font-weight:600}
+.tab{color:var(--text-dim); position:relative; cursor:pointer}
+.tab.active{color:#fff}
+.tab.active::after{
+  content:""; position:absolute; left:0; right:0; bottom:-12px; height:3px; border-radius:3px;
+  background:var(--accent); box-shadow:0 0 14px var(--glow)
+}
+.body{display:grid; grid-template-columns:240px 1fr; min-height:560px}
+.sidebar{
+  border-right:1px solid var(--border); padding:18px 12px; background:linear-gradient(180deg,#0f141a 0%,#0d1218 100%)
+}
+.nav-item{
+  display:flex; align-items:center; gap:12px; padding:12px 14px; margin:6px 6px;
+  border-radius:12px; color:#b9c3d6; cursor:pointer; user-select:none
+}
+.nav-item .dot{width:4px;height:24px;border-radius:3px;background:#ff6a2a00}
+.nav-item.active{background:#151b23; color:#fff; box-shadow:inset 0 0 0 1px #ffffff0e}
+.nav-item.active .dot{background:var(--accent)}
+.icon{
+  width:18px;height:18px; display:inline-grid; place-items:center; border-radius:6px;
+  background:#141a22; outline:1px solid #212836; color:#ff823a
+}
+.content{padding:18px; display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.section{
+  background:linear-gradient(180deg,var(--card) 0%, var(--card-2) 100%);
+  border:1px solid var(--border); border-radius:var(--radius); padding:14px 14px 8px;
+  box-shadow:inset 0 1px 0 #ffffff0e
+}
+.section h3{
+  margin:0; font-size:15px; color:var(--heading); display:flex; align-items:center; gap:8px
+}
+.section p{margin:2px 0 10px; font-size:12px; color:var(--text-dim)}
+.row{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; margin:8px 0}
+.btn{
+  background:#141a23; color:#cfd6e4; border:1px solid #212836; padding:10px 12px; border-radius:10px; font-weight:600;
+}
+.badge{font-size:12px; opacity:.8}
+.kbd{background:#0f141a; border:1px solid #243044; border-bottom:2px solid #141b26; padding:6px 10px; border-radius:8px; font-weight:600}
+.num{font-size:12px; opacity:.7; padding:6px 8px; border:1px solid #2a3444; border-radius:8px}
+
+/* switch */
+.switch{position:relative;width:46px;height:26px;background:var(--switch-off);border-radius:14px;border:1px solid #242b36;cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#8893a5;transition:.18s}
+.switch.on{background:var(--switch-on); box-shadow:0 0 0 3px var(--glow), inset 0 0 12px #00000055}
+.switch.on::after{left:23px;background:#fff}
+.switch + .label{margin-left:8px}
+
+/* checkbox square */
+.chk{appearance:none; width:18px;height:18px;border:1px solid #2b3342;border-radius:4px;background:#0e141c; cursor:pointer}
+.chk:checked{background:var(--accent); box-shadow:0 0 0 3px var(--glow)}
+
+/* slider */
+input[type=range]{width:100%}
+.range{
+  accent-color:var(--accent);
+}
+.small{font-size:12px;color:var(--text-dim)}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.color-pip{
+  width:18px;height:18px;border-radius:4px;border:1px solid #2b3342
+}
+.footer{padding:10px 16px; border-top:1px solid var(--border); color:#7c879a; font-size:12px}
+hr.sep{border:none;border-top:1px solid var(--border); margin:10px 0}
+
+/* responsive */
+@media (max-width:960px){
+  .body{grid-template-columns:1fr}
+  .content{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="container">
+  <div class="header">
+    <div class="logo">AMIDONE</div>
+    <div class="tabs">
+      <div class="tab active">Enemies</div>
+      <div class="tab">Teammates</div>
+      <div class="tab">Self</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <aside class="sidebar">
+      <div class="nav-item active"><div class="dot"></div><span class="icon">⚙️</span> Combat</div>
+      <div class="nav-item"><div class="dot"></div><span class="icon">🌐</span> World</div>
+      <div class="nav-item"><div class="dot"></div><span class="icon">👁️</span> ESP</div>
+      <div class="nav-item"><div class="dot"></div><span class="icon">🎯</span> Tracking</div>
+      <div class="nav-item"><div class="dot"></div><span class="icon">📊</span> Dashboard</div>
+      <div class="nav-item"><div class="dot"></div><span class="icon">😊</span> Prefer</div>
+      <div class="nav-item"><div class="dot"></div><span class="icon">🧠</span> Logic</div>
+      <div class="nav-item"><div class="dot"></div><span class="icon">🧍</span> Entities</div>
+      <div class="nav-item"><div class="dot"></div><span class="icon">🧭</span> Navigation</div>
+    </aside>
+
+    <main class="content">
+
+      <section class="section">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3>Game Settings</h3>
+            <p>Configure general game settings</p>
+          </div>
+          <div class="switch on" data-toggle></div>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="keybind">Open keybind</button>
+          <span class="kbd">⌨︎</span>
+        </div>
+
+        <div class="row">
+          <span>Enable Game Mode</span>
+          <input class="chk" type="checkbox" />
+        </div>
+
+        <div class="row">
+          <span>Use VSync</span>
+          <input class="chk" type="checkbox" />
+        </div>
+
+        <div class="row">
+          <span>Max FPS</span>
+          <span class="num"><span id="fpsOut">0</span> FPS</span>
+        </div>
+
+        <input class="range" id="fps" type="range" min="0" max="240" value="0" />
+      </section>
+
+      <section class="section">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3>Visual Customization</h3>
+            <p>Customize UI colors</p>
+          </div>
+          <div class="switch on" data-toggle></div>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="themeBtn">🌙 Change color theme 🌙</button>
+          <span class="badge small">preset</span>
+        </div>
+
+        <div class="row">
+          <span>Primary Color</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="color-pip" id="pip1" style="background:#ff6a2a"></div>
+            <input type="color" id="primary" value="#ff6a2a" />
+          </div>
+        </div>
+
+        <div class="row">
+          <span>Secondary Color</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="color-pip" id="pip2" style="background:#ff8c2a"></div>
+            <input type="color" id="secondary" value="#ff8c2a" />
+          </div>
+        </div>
+
+        <div class="row">
+          <span>Enable Dark Mode</span>
+          <input class="chk" type="checkbox" checked />
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3>Audio Settings</h3>
+            <p>Adjust sound preferences</p>
+          </div>
+          <div class="switch on" data-toggle></div>
+        </div>
+
+        <div class="row">
+          <span>Master Volume</span>
+          <span class="num"><span id="volOut">0</span>%</span>
+        </div>
+        <input class="range" id="vol" type="range" min="0" max="100" value="0" />
+
+        <div class="row">
+          <span>Enable 3D Audio</span>
+          <input class="chk" type="checkbox" />
+        </div>
+
+        <div class="row">
+          <span>Mute Background Music</span>
+          <input class="chk" type="checkbox" />
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3>Networking</h3>
+            <p>Network and latency settings</p>
+          </div>
+          <div class="switch on" data-toggle></div>
+        </div>
+
+        <div class="row">
+          <span>Enable Low Latency Mode</span>
+          <input class="chk" type="checkbox" />
+        </div>
+
+        <div class="row">
+          <span>Packet Rate</span>
+          <span class="num"><span id="pktOut">0</span> ms</span>
+        </div>
+        <input class="range" id="pkt" type="range" min="0" max="50" value="0" />
+
+        <hr class="sep">
+        <div class="row">
+          <span>Enable Network Diagnostics</span>
+          <input class="chk" type="checkbox" />
+        </div>
+      </section>
+
+      <section class="section" style="grid-column:1 / -1">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3>Input Settings</h3>
+            <p>Configure key bindings</p>
+          </div>
+          <div class="switch on" data-toggle></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="row">
+            <span>Move Forward</span>
+            <span class="kbd" id="bindW">None</span>
+          </div>
+          <div class="row">
+            <span>Move Backward</span>
+            <span class="kbd" id="bindS">None</span>
+          </div>
+          <div class="row">
+            <span>Move Left</span>
+            <span class="kbd" id="bindA">None</span>
+          </div>
+          <div class="row">
+            <span>Move Right</span>
+            <span class="kbd" id="bindD">None</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="grid-column:1 / -1">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3>Developer Options</h3>
+            <p>Advanced debugging tools</p>
+          </div>
+          <div class="switch on" data-toggle></div>
+        </div>
+        <div class="row">
+          <span>Enable Debug Mode</span>
+          <input class="chk" type="checkbox" />
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <div class="footer">UI 模擬僅供前端展示。可依需求替換背景圖片與選單項目。</div>
+</div>
+
+<script>
+/* 切換開關 */
+document.querySelectorAll('[data-toggle]').forEach(sw=>{
+  sw.addEventListener('click',()=>sw.classList.toggle('on'));
+});
+
+/* 數值同步 */
+const fps = document.getElementById('fps');
+const fpsOut = document.getElementById('fpsOut');
+fps.addEventListener('input',()=>fpsOut.textContent=fps.value);
+fps.dispatchEvent(new Event('input'));
+
+const vol = document.getElementById('vol');
+const volOut = document.getElementById('volOut');
+vol.addEventListener('input',()=>volOut.textContent=vol.value);
+vol.dispatchEvent(new Event('input'));
+
+const pkt = document.getElementById('pkt');
+const pktOut = document.getElementById('pktOut');
+pkt.addEventListener('input',()=>pktOut.textContent=pkt.value);
+pkt.dispatchEvent(new Event('input'));
+
+/* 色彩 */
+const primary = document.getElementById('primary');
+const secondary = document.getElementById('secondary');
+const pip1 = document.getElementById('pip1');
+const pip2 = document.getElementById('pip2');
+primary.addEventListener('input',e=>{
+  document.documentElement.style.setProperty('--accent', e.target.value);
+  document.documentElement.style.setProperty('--heading', e.target.value);
+  pip1.style.background = e.target.value;
+});
+secondary.addEventListener('input',e=>{
+  document.documentElement.style.setProperty('--accent-2', e.target.value);
+  pip2.style.background = e.target.value;
+});
+
+/* 主題切換：在兩組預設之間切換 */
+const themeBtn = document.getElementById('themeBtn');
+let themeFlip=false;
+themeBtn.addEventListener('click',()=>{
+  themeFlip=!themeFlip;
+  const a = themeFlip ? '#ff6a2a' : '#ff8a50';
+  const b = themeFlip ? '#ff8c2a' : '#ffa33f';
+  document.documentElement.style.setProperty('--accent', a);
+  document.documentElement.style.setProperty('--heading', a);
+  document.documentElement.style.setProperty('--accent-2', b);
+  primary.value=a; secondary.value=b; pip1.style.background=a; pip2.style.background=b;
+});
+
+/* 偽裝 keybind 設定 */
+function captureBind(el, defaultKey){
+  let waiting=false;
+  el.addEventListener('click',()=>{
+    if(waiting) return;
+    waiting=true; el.textContent='Press...';
+    const onKey = (e)=>{
+      e.preventDefault();
+      el.textContent = e.key.length===1 ? e.key.toUpperCase() : e.key;
+      waiting=false; window.removeEventListener('keydown', onKey);
+    };
+    window.addEventListener('keydown', onKey);
+  });
+}
+captureBind(document.getElementById('bindW'));
+captureBind(document.getElementById('bindA'));
+captureBind(document.getElementById('bindS'));
+captureBind(document.getElementById('bindD'));
+
+/* 偽裝 Open keybind */
+document.getElementById('keybind').addEventListener('click',()=>{
+  alert('Keybind panel mock');
+});
+</script>
+</body>
+</html>
